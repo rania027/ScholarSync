@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Resources — ScholarSync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-lavender': '#8875B7',
+        'deep-violet': '#70609B',
+        'soft-lilac': '#EEE9F6',
+        'light-lavender': '#F6F3FA',
+        'main-background': '#FAF9FC',
+        'card-background': '#FFFFFF',
+        'primary-text': '#292633',
+        'secondary-text': '#85818F',
+        'border-subtle': '#EAE7EF',
+        'success': '#2E6F51',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF5F0',
+        'on-success-container': '#1F4D37',
+        'warning': '#8A6116',
+        'warning-container': '#FDF4E3',
+        'on-warning-container': '#5C3F0B',
+        'light-primary': '#70609B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEE9F6',
+        'light-on-primary-container': '#292633',
+        'light-secondary': '#8875B7',
+        'light-on-secondary': '#171717',
+        'light-secondary-container': '#F6F3FA',
+        'light-on-secondary-container': '#292633',
+        'light-surface': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3FA',
+        'light-surface-container': '#EEE9F6',
+        'light-surface-container-high': '#EAE7EF',
+        'light-on-surface': '#292633',
+        'light-on-surface-variant': '#625E6B',
+        'light-outline': '#85818F',
+        'light-outline-variant': '#EAE7EF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" class="hidden fixed inset-0 z-30 bg-light-on-surface/40 lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-light-outline-variant">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6.5C4 5.11929 5.11929 4 6.5 4H11.5V19.5H6.5C5.11929 19.5 4 18.3807 4 17V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M20 6.5C20 5.11929 18.8807 4 17.5 4H12.5V19.5H17.5C18.8807 19.5 20 18.3807 20 17V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <span class="sidebar-label font-headline text-title-lg text-light-on-surface tracking-tight">ScholarSync</span>
+          </a>
+          <button type="button" onclick="toggleSidebarCollapse()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs mt-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Dashboard</span>
+          </a>
+          <a href="../explore/ExploreResources.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary-container text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            <span class="sidebar-label">Explore Resources</span>
+          </a>
+          <a href="../summarizer/AINotesSummarizer.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-label">AI Notes Summarizer</span>
+          </a>
+          <a href="../bookmarks/MyBookmarks.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">bookmarks</span>
+            <span class="sidebar-label">My Bookmarks</span>
+          </a>
+
+          <div class="my-gutter-xs border-t border-light-outline-variant"></div>
+
+          <a href="../admin/AdminPanel.html" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">admin_panel_settings</span>
+              <span class="sidebar-label">Admin Panel</span>
+            </span>
+            <span class="sidebar-label px-2 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-md">Admin</span>
+          </a>
+          <button type="button" onclick="document.getElementById(&#39;settings-modal&#39;).showModal()" class="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-primary font-label text-label-md flex items-center justify-center shrink-0">ML</div>
+          <div class="sidebar-label min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-surface truncate">Maya Lin</p>
+            <p class="text-body-sm text-light-on-surface-variant truncate">CS · Semester 5</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-light-on-surface">Explore Resources</span>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-md relative items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input id="top-global-search" type="search" oninput="syncSearch(this.value)" placeholder="Search resources..." aria-label="Global resource search" class="w-full pl-9 pr-3.5 py-2 rounded bg-light-surface border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-primary-lavender focus:bg-light-surface-container-lowest transition-colors duration-state-change">
+        </div>
+
+        <div class="relative">
+          <button id="profile-menu-btn" type="button" onclick="toggleProfileMenu()" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-gutter-sm p-1.5 pr-2.5 rounded-full border border-light-outline-variant hover:border-primary-lavender bg-light-surface-container-lowest transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center">ML</span>
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface">Maya Lin</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg py-1.5 z-30">
+            <div class="px-3.5 py-2 border-b border-light-outline-variant">
+              <p class="font-label text-label-md text-light-on-surface">Maya Lin</p>
+              <p class="text-body-sm text-light-on-surface-variant truncate">maya.lin@university.edu</p>
+            </div>
+            <button type="button" onclick="toggleProfileMenu(); document.getElementById(&#39;settings-modal&#39;).showModal()" class="w-full text-left px-3.5 py-2 text-body-sm text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </button>
+            <a href="../login/Login.html" class="px-3.5 py-2 text-body-sm text-light-error hover:bg-light-error-container/40 flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Explore Resources</h1>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">Find the study materials you need.</p>
+          </div>
+          <!-- View State Controls for Previewing Loading / Error / Empty -->
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant mr-1">State:</span>
+            <button type="button" onclick="setLibraryView(&#39;results&#39;)" class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-primary-lavender">Results</button>
+            <button type="button" onclick="setLibraryView(&#39;loading&#39;)" class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant hover:border-primary-lavender">Loading</button>
+            <button type="button" onclick="setLibraryView(&#39;empty&#39;)" class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant hover:border-primary-lavender">Empty</button>
+            <button type="button" onclick="setLibraryView(&#39;error&#39;)" class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant hover:border-primary-lavender">Error</button>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <section aria-label="Search and filter resources" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
+            <div class="md:col-span-5 relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none">search</span>
+              <input id="library-search" type="search" oninput="applyFilters()" placeholder="Search by title, subject, or keyword..." aria-label="Search library" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-primary-lavender focus:bg-light-surface-container-lowest">
+            </div>
+            <div class="md:col-span-3">
+              <select id="filter-subject" onchange="applyFilters()" aria-label="Filter by subject" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-primary-lavender">
+                <option value="all">All Subjects</option>
+                <option value="CS 304">CS 304 · Database Systems</option>
+                <option value="CS 401">CS 401 · Operating Systems</option>
+                <option value="MATH 202">MATH 202 · Linear Algebra</option>
+                <option value="CS 312">CS 312 · Computer Networks</option>
+                <option value="CS 420">CS 420 · Machine Learning</option>
+                <option value="ECE 301">ECE 301 · Microprocessors</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select id="filter-semester" onchange="applyFilters()" aria-label="Filter by semester" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-primary-lavender">
+                <option value="all">All Semesters</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 5">Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select id="filter-category" onchange="applyFilters()" aria-label="Filter by resource type" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:border-primary-lavender">
+                <option value="all">All Types</option>
+                <option value="Lecture Notes">Lecture Notes</option>
+                <option value="Question Papers">Question Papers</option>
+                <option value="Assignments">Assignments</option>
+                <option value="Reference Materials">Reference Materials</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Category Quick Chips -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" onclick="quickCategory(&#39;all&#39;)" class="cat-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">All</button>
+              <button type="button" onclick="quickCategory(&#39;Lecture Notes&#39;)" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Lecture Notes</button>
+              <button type="button" onclick="quickCategory(&#39;Question Papers&#39;)" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Question Papers</button>
+              <button type="button" onclick="quickCategory(&#39;Assignments&#39;)" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Assignments</button>
+              <button type="button" onclick="quickCategory(&#39;Reference Materials&#39;)" class="cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Reference Materials</button>
+            </div>
+            <span id="results-count" class="text-body-sm text-light-on-surface-variant tabular-nums">Showing 6 resources</span>
+          </div>
+        </section>
+
+        <!-- Results Grid -->
+        <section id="library-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Cards rendered by JS -->
+        </section>
+
+        <!-- Loading State -->
+        <section id="library-loading-state" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg animate-pulse flex flex-col gap-gutter-md">
+            <div class="flex gap-2"><div class="h-5 w-24 rounded-full bg-light-surface-container"></div><div class="h-5 w-20 rounded-full bg-light-surface-container-low"></div></div>
+            <div class="h-5 w-4/5 rounded bg-light-surface-container"></div>
+            <div class="h-4 w-1/2 rounded bg-light-surface-container-low"></div>
+            <div class="h-9 w-full rounded bg-light-surface-container-low mt-2"></div>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg animate-pulse flex flex-col gap-gutter-md">
+            <div class="flex gap-2"><div class="h-5 w-24 rounded-full bg-light-surface-container"></div><div class="h-5 w-20 rounded-full bg-light-surface-container-low"></div></div>
+            <div class="h-5 w-4/5 rounded bg-light-surface-container"></div>
+            <div class="h-4 w-1/2 rounded bg-light-surface-container-low"></div>
+            <div class="h-9 w-full rounded bg-light-surface-container-low mt-2"></div>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg animate-pulse flex flex-col gap-gutter-md">
+            <div class="flex gap-2"><div class="h-5 w-24 rounded-full bg-light-surface-container"></div><div class="h-5 w-20 rounded-full bg-light-surface-container-low"></div></div>
+            <div class="h-5 w-4/5 rounded bg-light-surface-container"></div>
+            <div class="h-4 w-1/2 rounded bg-light-surface-container-low"></div>
+            <div class="h-9 w-full rounded bg-light-surface-container-low mt-2"></div>
+          </div>
+        </section>
+
+        <!-- Empty State -->
+        <section id="library-empty-state" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface">No matching resources found</h2>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">Try clearing your filters or searching with a different subject keyword.</p>
+          </div>
+          <button type="button" onclick="resetAllFilters()" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-lavender transition-colors duration-state-change">
+            Reset Filters
+          </button>
+        </section>
+
+        <!-- Error State -->
+        <section id="library-error-state" class="hidden bg-light-surface-container-lowest border border-light-error/30 rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-light-error-container text-light-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_off</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface">Unable to load academic resources</h2>
+            <p class="text-body-md text-light-on-surface-variant mt-gutter-xs">There was a temporary connection issue fetching the resource library.</p>
+          </div>
+          <button type="button" onclick="setLibraryView(&#39;results&#39;)" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-lavender transition-colors duration-state-change">
+            Retry
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="settings-title" class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-xl backdrop:bg-light-on-surface/40">
+    <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+      <div>
+        <h2 id="settings-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Account Settings</h2>
+        <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant mt-gutter-xs">Manage your ScholarSync profile and preferences.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;settings-modal&#39;).close()" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="py-gutter-md flex flex-col gap-gutter-md">
+      <div><p class="font-label text-label-md text-light-on-surface">Full Name</p><p class="text-body-md text-light-on-surface-variant">Maya Lin</p></div>
+      <div><p class="font-label text-label-md text-light-on-surface">University Email</p><p class="text-body-md text-light-on-surface-variant">maya.lin@university.edu</p></div>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+      <button type="button" onclick="document.getElementById(&#39;settings-modal&#39;).close()" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-lavender">Done</button>
+    </footer>
+  </dialog>
+
+  <script>
+    const resources = [
+      { id: 1, title: 'Database Normalization & B-Tree Indexing', subject: 'CS 304', semester: 'Semester 5', category: 'Lecture Notes', size: '2.4 MB', bookmarked: true },
+      { id: 2, title: 'Operating Systems Mid-Term Question Paper (2025)', subject: 'CS 401', semester: 'Semester 6', category: 'Question Papers', size: '1.1 MB', bookmarked: false },
+      { id: 3, title: 'Linear Algebra: Eigenvalues & SVD Problem Set 4', subject: 'MATH 202', semester: 'Semester 3', category: 'Assignments', size: '860 KB', bookmarked: false },
+      { id: 4, title: 'Computer Networks: TCP/IP & Congestion Control', subject: 'CS 312', semester: 'Semester 5', category: 'Reference Materials', size: '4.2 MB', bookmarked: true },
+      { id: 5, title: 'Machine Learning: Gradient Descent & Regularization', subject: 'CS 420', semester: 'Semester 7', category: 'Lecture Notes', size: '3.1 MB', bookmarked: true },
+      { id: 6, title: 'Microprocessor Architecture End-Sem Paper (2024)', subject: 'ECE 301', semester: 'Semester 5', category: 'Question Papers', size: '1.6 MB', bookmarked: false }
+    ];
+
+    function renderGrid(list) {
+      const grid = document.getElementById('library-results-grid');
+      document.getElementById('results-count').textContent = 'Showing ' + list.length + (list.length === 1 ? ' resource' : ' resources');
+      if (list.length === 0) {
+        setLibraryView('empty');
+        return;
+      }
+      grid.classList.remove('hidden');
+      document.getElementById('library-loading-state').classList.add('hidden');
+      document.getElementById('library-empty-state').classList.add('hidden');
+      document.getElementById('library-error-state').classList.add('hidden');
+
+      grid.innerHTML = list.map(r => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm hover:border-primary-lavender transition-colors duration-state-change flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">${r.category}</span>
+                <span data-design-text-token="mono-sm" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">PDF · ${r.size}</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-gutter-xs">${r.title}</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">${r.subject} · ${r.semester}</p>
+            </div>
+            <button type="button" onclick="toggleBm(${r.id})" aria-pressed="${r.bookmarked}" aria-label="${r.bookmarked ? 'Remove bookmark' : 'Bookmark resource'}" class="inline-flex items-center justify-center w-8 h-8 rounded-sm ${r.bookmarked ? 'text-light-primary bg-light-primary-container' : 'text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low'} transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' ${r.bookmarked ? 1 : 0};" aria-hidden="true">${r.bookmarked ? 'bookmark' : 'bookmark_border'}</span>
+            </button>
+          </header>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <a href="../resource-details/ResourceDetails.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-primary-lavender transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-md">View</span>
+            </a>
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Download</span>
+            </button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function toggleBm(id) {
+      const item = resources.find(r => r.id === id);
+      if (item) item.bookmarked = !item.bookmarked;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('library-search').value.trim().toLowerCase();
+      const subj = document.getElementById('filter-subject').value;
+      const sem = document.getElementById('filter-semester').value;
+      const cat = document.getElementById('filter-category').value;
+      const filtered = resources.filter(r =>
+        (!q || r.title.toLowerCase().includes(q) || r.subject.toLowerCase().includes(q) || r.category.toLowerCase().includes(q)) &&
+        (subj === 'all' || r.subject === subj) &&
+        (sem === 'all' || r.semester === sem) &&
+        (cat === 'all' || r.category === cat)
+      );
+      renderGrid(filtered);
+    }
+
+    function quickCategory(cat) {
+      document.getElementById('filter-category').value = cat;
+      document.querySelectorAll('.cat-chip').forEach(c => {
+        const active = (c.textContent.trim() === cat) || (cat === 'all' && c.textContent.trim() === 'All');
+        c.className = active
+          ? 'cat-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+          : 'cat-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+      });
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('library-search').value = '';
+      document.getElementById('filter-subject').value = 'all';
+      document.getElementById('filter-semester').value = 'all';
+      quickCategory('all');
+    }
+
+    function syncSearch(val) {
+      document.getElementById('library-search').value = val;
+      applyFilters();
+    }
+
+    function setLibraryView(state) {
+      document.getElementById('library-results-grid').classList.toggle('hidden', state !== 'results');
+      document.getElementById('library-loading-state').classList.toggle('hidden', state !== 'loading');
+      document.getElementById('library-empty-state').classList.toggle('hidden', state !== 'empty');
+      document.getElementById('library-error-state').classList.toggle('hidden', state !== 'error');
+      if (state === 'results') applyFilters();
+    }
+
+    function toggleMobileSidebar(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    function toggleSidebarCollapse() {
+      const sb = document.getElementById('app-sidebar');
+      const isCollapsed = sb.classList.toggle('w-20');
+      sb.classList.toggle('w-64', !isCollapsed);
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', isCollapsed));
+    }
+    function toggleProfileMenu() {
+      const menu = document.getElementById('profile-dropdown');
+      const hidden = menu.classList.toggle('hidden');
+      document.getElementById('profile-menu-btn').setAttribute('aria-expanded', String(!hidden));
+    }
+
+    // Initialize with URL query if present
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('q')) {
+      document.getElementById('library-search').value = params.get('q');
+      document.getElementById('top-global-search').value = params.get('q');
+    }
+    applyFilters();
+  </script>
+
+
+</body></html>
